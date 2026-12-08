@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The $d$-degree Erd\u0151s\u2013Ko\u2013Rado conjecture fails at $n=2k+1$, $d=k-2$"
+  description: "Huang and Zhang (J.\\ Combin.\\ Theory Ser.\\ A 221 (2026), 106163; arXiv:2407.14091) conjectured (Conjecture 4.1) that for all $k>d\\ge 0$ and $n\\ge 2k+1$, every intersecting family $\\cF\\subset\\ch{[n]}{k}$ has minimum $d$-degree $\\delta_d(\\cF)\\le\\ch{n-d-1}{k-d-1}$. We disprove this for $(n,k,d)=(4003,2001,1999)$, i.e.\\ for $n=2k+1$ and $d=k-2$. Namely, there is an intersecting family $\\cF\\subset\\ch{[4003]}{2001}$ with $\\delta_{1999}(\\cF)\\ge 2004>200"
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+
+sources:
+  - title: "The $d$-degree Erd\u0151s\u2013Ko\u2013Rado conjecture fails at $n=2k+1$, $d=k-2$"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "On the minimum degree of intersecting families"
+    authors: ["Hao Huang", "Yi Zhao", "Ting-Wei Chao"]
+    id: "arxiv:2407.14091"
+    type: "paper"
+    location: "https://arxiv.org/abs/2407.14091"
+    relationship: "background"
+    note: "Poses Conjecture 4.1."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build and Comparator."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Verified against source paper and Lean specification."
+
+alignment:
+  namespace: "HuangZhang240714091"
+  statements:
+    - source: "Poses Conjecture 4.1."
+      lean: "HuangZhang240714091.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
