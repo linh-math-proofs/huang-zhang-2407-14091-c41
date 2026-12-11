@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "The d-degree Erdős–Ko–Rado conjecture fails at n=2k+1, d=k-2"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Huang and Zhang (J.\\ Combin.\\ Theory Ser.\\ A 221 (2026), 106163; arXiv:2407.14091) conjectured (Conjecture 4.1) that for all k>d≥ 0 and n≥ 2k+1, every intersecting family F[n]k has minimum d-degree δ_d(F)≤n-d-1k-d-1. We disprove this for (n,k,d)=(4003,2001,1999), i.e.\\ for n=2k+1 and d=k-2. Namely, there is an intersecting family F[4003]2001 with δ_1999(F)≥ 2004>200"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "On the minimum degree of intersecting families"
+    identifiers:
+      - type: other
+        value: "arXiv:2407.14091"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2407.14091"
