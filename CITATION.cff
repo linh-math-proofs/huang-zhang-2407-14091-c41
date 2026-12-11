@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "The d-degree Erdős–Ko–Rado conjecture fails at n=2k+1, d=k-2"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,13 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "On the minimum degree of intersecting families"
+    title: "On a d-degree Erdős-Ko-Rado Theorem"
+    authors:
+      - given-names: "Hao"
+        family-names: "Huang"
+      - given-names: "Yi"
+        family-names: "Zhang"
+    year: 2024
     identifiers:
       - type: other
         value: "arXiv:2407.14091"
