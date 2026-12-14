@@ -1,7 +1,8 @@
-# Review guide: The $d$-degree Erdős–Ko–Rado conjecture fails at $n=2k+1$, $d=k-2$
+# Review guide: The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24962960](https://doi.org/10.5281/zenodo.24962960)
 - **Source problem:** [arXiv:2407.14091](https://arxiv.org/abs/2407.14091)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `HuangZhang240714091.main_target`
 - **Exported answer/definition(s):** `HuangZhang240714091.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -123,10 +124,27 @@ end HuangZhang240714091
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `HuangZhang240714091.IsUniform` | k-uniformity: every member A in F has cardinality card(A) = k |
+| `HuangZhang240714091.IsIntersecting` | Intersecting family: A ∩ B ≠ ∅ for all A, B in F |
+| `HuangZhang240714091.setDegree` | S-degree d_S(F) = #{T in F : S ⊆ T} |
+| `HuangZhang240714091.minDegree` | Minimum d-degree delta_d(F) = min_{card(S)=d} d_S(F) |
+| `HuangZhang240714091.DDegreeEKRConjecture` | Huang–Zhang Conjecture 4.1: for all k > d >= 0, n >= 2k + 1, and k-uniform intersecting F on [n], delta_d(F) <= C(n - d - 1, k - d - 1) |
+| `HuangZhang240714091.lovasz_local_lemma` | Symmetric Lovász Local Lemma on finite product probability spaces (Section 3) |
+| `HuangZhang240714091.compositeFamily` | Three-layer composite family F(D, G) = F_1 ∪ F_2 ∪ F_3 on [2m + 3] = Y ⊔ X (Section 2) |
+| `HuangZhang240714091.compositeFamily_counterexample` | Proposition 3: conditions (C1), (C2), (D0), (D2) imply F(D, G) is intersecting with delta_{m-1}(F) >= m + 4 |
+| `HuangZhang240714091.exists_covering_G` | Lemma 4: LLL existence of covering/bounded-multiplicity family G at m = 2000, Q = 60000, L = 150 |
+| `HuangZhang240714091.exists_colouring_D` | Lemma 6: LLL existence of forbidden-free, complement-free family D with d_E(D) >= 668 at m = 2000 |
+| `HuangZhang240714091.main_target` | Theorem 1: negative resolution of Huang–Zhang Conjecture 4.1 (¬ DDegreeEKRConjecture with answer := false) |
+
+- **Formalized scope:** Proves ¬ DDegreeEKRConjecture (with answer := false), exhibiting (n, k, d) = (4003, 2001, 1999) with d < k and 2k + 1 <= n together with a k-uniform intersecting family F on Fin 4003 satisfying minDegree 1999 F > Nat.choose 2003 1. Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The entire proof of Theorem 1 (disproof of Conjecture 4.1 at (n, k, d) = (4003, 2001, 1999)), including the symmetric Lovász Local Lemma on finite product probability spaces (LocalLemma.lean), both LLL existence lemmas for G and D at m = 2000 (Existence.lean), and the three-layer composite family construction and degree bounds (CompositeFamily.lean), is fully mechanized in Lean 4 using only standard axioms.
+- **Statement divergences from source paper:** None; formalizes verbatim Conjecture 4.1 of arXiv:2407.14091 (J. Combin. Theory Ser. A 221 (2026), 106163) and proves the exact (n, k, d) = (4003, 2001, 1999) counterexample from the Research Note.
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines IsUniform, IsIntersecting, setDegree, minDegree, and DDegreeEKRConjecture (matching Challenge.lean). LocalLemma.lean proves the symmetric Lovász Local Lemma on finite rational uniform product spaces together with elementary factorial, binomial-tail, and dependency-degree bounds. CompositeFamily.lean constructs the three-layer family compositeFamily D G on Fin (2*m + 3) and proves compositeFamily_counterexample (Proposition 3: intersecting and minimum (m-1)-degree >= m + 4 under (C1), (C2), (D0), (D2)). Existence.lean proves exists_covering_G (Lemma 4) and exists_colouring_D (Lemma 6) at m = 2000 via two applications of lovasz_local_lemma. Solution.lean combines these to prove ¬ DDegreeEKRConjecture (HuangZhang240714091.main_target with answer := false).
 
 Total Lean source: **6 modules** (**2,146 lines**).
 
@@ -143,6 +161,7 @@ Total Lean source: **6 modules** (**2,146 lines**).
 
 - **Static forbidden-token scan:** `files=6 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install gmpy2`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 

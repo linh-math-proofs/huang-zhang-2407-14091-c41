@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "The $d$-degree Erd\u0151s\u2013Ko\u2013Rado conjecture fails at $n=2k+1$, $d=k-2$"
-  description: "Huang and Zhang (J.\\ Combin.\\ Theory Ser.\\ A 221 (2026), 106163; arXiv:2407.14091) conjectured (Conjecture 4.1) that for all $k>d\\ge 0$ and $n\\ge 2k+1$, every intersecting family $\\cF\\subset\\ch{[n]}{k}$ has minimum $d$-degree $\\delta_d(\\cF)\\le\\ch{n-d-1}{k-d-1}$. We disprove this for $(n,k,d)=(4003,2001,1999)$, i.e.\\ for $n=2k+1$ and $d=k-2$. Namely, there is an intersecting family $\\cF\\subset\\ch{[4003]}{2001}$ with $\\delta_{1999}(\\cF)\\ge 2004>200"
+  name: "The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2"
+  description: "Huang and Zhang (J. Combin. Theory Ser. A 221 (2026), 106163; arXiv:2407.14091) conjectured (Conjecture 4.1) that for all k > d >= 0 and n >= 2k + 1, every intersecting family F of k-subsets of [n] has minimum d-degree delta_d(F) <= C(n - d - 1, k - d - 1). We disprove this for (n, k, d) = (4003, 2001, 1999), i.e., for n = 2k + 1 and d = k - 2. Namely, there is an intersecting family F of 2001-subsets of [4003] with delta_1999(F) >= 2004 > 2003 = C(2003, 1). The family is not explicit, as it is constructed using two auxiliary set systems which are shown to exist via two applications of the Lovász Local Lemma. In addition to the self-contained proof in the note, the main theorem is machine-checked in Lean 4 using only standard axioms."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -12,70 +12,72 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05D05"]
+  msc2020: ["05D05", "05C65"]
 
 sources:
-  - title: "The $d$-degree Erd\u0151s\u2013Ko\u2013Rado conjecture fails at $n=2k+1$, $d=k-2$"
+  - title: "The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41"
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
     license: "Apache-2.0"
-  - title: "On the minimum degree of intersecting families"
-    authors: ["Hao Huang", "Yi Zhao", "Ting-Wei Chao"]
+  - title: "On a d-degree Erdős-Ko-Rado Theorem"
+    authors:
+      - "Hao Huang"
+      - "Yi Zhang"
     id: "arxiv:2407.14091"
     type: "paper"
     location: "https://arxiv.org/abs/2407.14091"
     relationship: "background"
-    note: "Poses Conjecture 4.1."
+    note: "Conjecture 4.1 (Section 4, PDF p. 8, label main_conj) in arXiv:2407.14091v1 (J. Combin. Theory Ser. A 221 (2026), 106163) conjectures that for every k > d >= 0 and n >= 2k + 1, every k-uniform intersecting family F on [n] has minimum d-degree delta_d(F) <= C(n - d - 1, k - d - 1). Answered in the negative at (n, k, d) = (4003, 2001, 1999)."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves ¬ DDegreeEKRConjecture (with answer := false), exhibiting (n, k, d) = (4003, 2001, 1999) with d < k and 2k + 1 <= n together with a k-uniform intersecting family F on Fin 4003 satisfying minDegree 1999 F > Nat.choose 2003 1. Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
     - "propext"
-    - "Classical.choice"
     - "Quot.sound"
+    - "Classical.choice"
 
 automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "The proof search, Lean 4 formalization, and exposition were developed with assistance from Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5). The archived Lean proof of ¬ DDegreeEKRConjecture was independently checked with lake build, leanchecker, and Comparator (--paranoid) using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; formalizes verbatim Conjecture 4.1 of arXiv:2407.14091 (J. Combin. Theory Ser. A 221 (2026), 106163) and proves the exact (n, k, d) = (4003, 2001, 1999) counterexample from the Research Note."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "HuangZhang240714091"
   statements:
-    - source: "Poses Conjecture 4.1."
+    - source: "The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2"
       lean: "HuangZhang240714091.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."
