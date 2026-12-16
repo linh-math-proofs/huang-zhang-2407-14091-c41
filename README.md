@@ -1,9 +1,17 @@
 # The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962960](https://doi.org/10.5281/zenodo.24962960)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962959](https://doi.org/10.5281/zenodo.24962959)  
 **Source Problem:** [arXiv:2407.14091](https://arxiv.org/abs/2407.14091)  
 **Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](proof-overview.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/raw/main/proof-overview.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/raw/main/NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24962959)
 
 Huang and Zhang (J. Combin. Theory Ser. A 221 (2026), 106163; arXiv:2407.14091) conjectured (Conjecture 4.1) that for all k > d >= 0 and n >= 2k + 1, every intersecting family F of k-subsets of [n] has minimum d-degree delta_d(F) <= C(n - d - 1, k - d - 1). We disprove this for (n, k, d) = (4003, 2001, 1999), i.e., for n = 2k + 1 and d = k - 2. Namely, there is an intersecting family F of 2001-subsets of [4003] with delta_1999(F) >= 2004 > 2003 = C(2003, 1). The family is not explicit, as it is constructed using two auxiliary set systems which are shown to exist via two applications of the Lovász Local Lemma. In addition to the self-contained proof in the note, the main theorem is machine-checked in Lean 4 using only standard axioms.
 
@@ -113,7 +121,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2},
   year         = {2026},
-  doi          = {10.5281/zenodo.24962960},
-  url          = {https://doi.org/10.5281/zenodo.24962960}
+  doi          = {10.5281/zenodo.24962959},
+  url          = {https://doi.org/10.5281/zenodo.24962959}
 }
 ```
